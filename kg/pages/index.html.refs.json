@@ -1,0 +1,85 @@
+[
+ {
+  "id": "gage1994new",
+  "type": "article-magazine",
+  "title": "A New Algorithm for Data Compression",
+  "author": [
+   {
+    "family": "Gage",
+    "given": "Philip"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1994
+    ]
+   ]
+  },
+  "container-title": "C Users Journal",
+  "lab": {
+   "work": "lab:work/gage1994new",
+   "role": "background",
+   "supports": [
+    "lab:claim/gage1994-bpe"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 출처 칸과 README에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sennrich2016neural",
+  "type": "paper-conference",
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "author": [
+   {
+    "family": "Sennrich",
+    "given": "Rico"
+   },
+   {
+    "family": "Haddow",
+    "given": "Barry"
+   },
+   {
+    "family": "Birch",
+    "given": "Alexandra"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "ACL 2016",
+  "number": "arXiv:1508.07909",
+  "lab": {
+   "work": "lab:work/sennrich2016neural",
+   "role": "primary",
+   "supports": [
+    "lab:claim/sennrich2016-subword"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 출처 칸과 README에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

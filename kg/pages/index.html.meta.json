@@ -1,0 +1,44 @@
+{
+ "title": "하루의 실험실 EP.05 : 글을 조각으로 — 토큰 나누기(BPE)",
+ "number": "EP.05",
+ "series": "하루의 실험실 (조수 하루의 3차원 실험실)",
+ "about": [
+  "lab:method/bpe",
+  "lab:concept/tokenization",
+  "lab:concept/subword",
+  "lab:concept/vocabulary"
+ ],
+ "basedOn": [
+  "gage1994new",
+  "sennrich2016neural"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "Reon Ahn",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-11-28",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "CC BY-NC 4.0",
+ "url": "https://adminmrobo.github.io/Tokenization-BPE-tutorial/",
+ "registry": "KG_00_registry 0.3",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html",
+ "domain": [
+  "dl",
+  "llm",
+  "math"
+ ],
+ "suggestedCitation": "Reon Ahn (2026). 하루의 실험실 EP.05 : 글을 조각으로 — 토큰 나누기(BPE). 하루의 실험실 (조수 하루의 3차원 실험실) EP.05, v1.1."
+}

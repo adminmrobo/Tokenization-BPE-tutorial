@@ -1,0 +1,607 @@
+{
+ "version": "1.0",
+ "page": "Tokenization-BPE-tutorial",
+ "nodes": [
+  {
+   "id": "lab:concept/tokenization",
+   "type": "Concept",
+   "label": {
+    "ko": "토큰 나누기 (토큰화)",
+    "en": "Tokenization"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "글을 모델이 읽을 조각(토큰)으로 자르는 일."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:method/bpe",
+   "type": "Method",
+   "label": {
+    "ko": "BPE (Byte Pair Encoding)",
+    "en": "Byte Pair Encoding"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 글자씩 자른 뒤 가장 자주 붙어 있는 짝을 한 조각으로 합치기를 되풀이한다. 177글자가 30번 합친 뒤 66조각(2.7배 짧게)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/merge-rule",
+   "type": "Concept",
+   "label": {
+    "ko": "합치기 규칙",
+    "en": "Merge rule"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가장 많이 붙어 있는 짝을 고르고, 횟수가 같으면 글에서 먼저 나온 짝을 고른다. 첫 합치기는 i+n(9번)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/subword",
+   "type": "Concept",
+   "label": {
+    "ko": "낱말 조각 (서브워드)",
+    "en": "Subword unit"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "글자와 낱말 사이 크기의 조각. 처음 보는 morning도 m·o·r·n·ing으로 자를 수 있다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/vocabulary",
+   "type": "Concept",
+   "label": {
+    "ko": "사전과 번호",
+    "en": "Vocabulary and token ids"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "글자 21 + 합친 조각 30 = 51개. 번호는 만든 순서(in 21번, haru 43번)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/word-level-tokenization",
+   "type": "Method",
+   "label": {
+    "ko": "낱말 단위로 자르기",
+    "en": "Word-level tokenization"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "낱말 사전으로 자르면 19가지. 철자가 틀린 figurnes는 사전에 없다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/oov",
+   "type": "Limitation",
+   "label": {
+    "ko": "사전에 없는 낱말",
+    "en": "Out-of-vocabulary words"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "낱말 사전은 처음 보는 낱말·오타를 자르지 못한다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/char-level-tokenization",
+   "type": "Method",
+   "label": {
+    "ko": "한 글자씩 자르기",
+    "en": "Character-level tokenization"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "글자 수 그대로 177토큰. 줄이 길어진다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/utf8-bytes",
+   "type": "Concept",
+   "label": {
+    "ko": "UTF-8 바이트 (한글)",
+    "en": "UTF-8 bytes for Hangul"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한글 13글자 '하루가 피규어를 정리해요'는 UTF-8로 35바이트(한 글자 3바이트)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/token-embedding",
+   "type": "Concept",
+   "label": {
+    "ko": "조각 → 숫자 → 벡터",
+    "en": "Token to id to vector"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "토큰 번호를 벡터로 바꾼다. 페이지는 함께 나온 횟수(PPMI)를 SVD로 3차원으로 줄인 좌표를 보여 준다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/ppmi-svd",
+   "type": "Method",
+   "label": {
+    "ko": "PPMI + SVD로 줄인 좌표",
+    "en": "PPMI with SVD"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "llm",
+    "dl",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "앞뒤 두 토큰 안에 함께 나온 횟수로 만든 행렬을 SVD로 3차원으로 줄였다(첫 축은 건너뜀)."
+   },
+   "family": "representation"
+  },
+  {
+   "id": "lab:sim/bpe-terrain-3d",
+   "type": "Simulation",
+   "label": {
+    "ko": "30번의 합치기 지형 (3D)",
+    "en": "3D merge terrain"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "x = 글자 위치, y = 조각 길이, z = 합친 횟수. 합칠수록 조각이 길어지고 줄은 짧아진다."
+   }
+  },
+  {
+   "id": "lab:sim/bpe-code",
+   "type": "Simulation",
+   "label": {
+    "ko": "코드: 핵심 19줄",
+    "en": "Code: 19 core lines"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "페이지 코드 패널과 같은 19줄 (177 66, 51 43 출력)."
+   }
+  },
+  {
+   "id": "lab:metric/compression-ratio",
+   "type": "Metric",
+   "label": {
+    "ko": "짧아진 길이",
+    "en": "Compression ratio"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "177 ÷ 66 = 2.68, 약 2.7배."
+   },
+   "family": "evaluation"
+  },
+  {
+   "id": "lab:work/gage1994new",
+   "type": "Work",
+   "label": {
+    "ko": "A New Algorithm for Data Compression",
+    "en": "A New Algorithm for Data Compression"
+   },
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": []
+  },
+  {
+   "id": "lab:work/sennrich2016neural",
+   "type": "Work",
+   "label": {
+    "ko": "Neural Machine Translation of Rare Words with Subword Units",
+    "en": "Neural Machine Translation of Rare Words with Subword Units"
+   },
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": []
+  },
+  {
+   "id": "lab:claim/gage1994-bpe",
+   "type": "Claim",
+   "label": {
+    "ko": "BPE는 Gage(1994)가 데이터 압축 방법으로 처음 냈다",
+    "en": "BPE was first introduced by Gage (1994) for data compression"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "BPE의 처음 출처."
+   },
+   "source": [
+    {
+     "ref": "gage1994new",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sennrich2016-subword",
+   "type": "Claim",
+   "label": {
+    "ko": "Sennrich 외(2016)는 낱말 조각으로 드문 낱말을 번역했다",
+    "en": "Sennrich et al. (2016) used subword units for rare words"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "llm",
+    "dl"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "BPE를 자연어 처리에 쓴 출처."
+   },
+   "source": [
+    {
+     "ref": "sennrich2016neural",
+     "loc": ""
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/tokenization",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/merge-rule",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/subword",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/vocabulary",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/word-level-tokenization",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/oov",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/char-level-tokenization",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/utf8-bytes",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/token-embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ppmi-svd",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ppmi-svd",
+   "p": "lab:broader",
+   "o": "lab:topic/matrix-decompositions",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:partOf",
+   "o": "lab:concept/tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/merge-rule",
+   "p": "lab:partOf",
+   "o": "lab:method/bpe",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/char-level-tokenization",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/bpe",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/word-level-tokenization",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/word-level-tokenization",
+   "p": "lab:hasLimitation",
+   "o": "lab:concept/oov",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/oov",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/subword",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/subword",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/vocabulary",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/vocabulary",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/token-embedding",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ppmi-svd",
+   "p": "lab:partOf",
+   "o": "lab:concept/token-embedding",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/utf8-bytes",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/bpe",
+   "anchor": "#stage",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/compression-ratio",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/bpe-terrain-3d",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bpe",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/bpe-code",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/gage1994-bpe",
+   "p": "lab:supports",
+   "o": "lab:method/bpe",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/gage1994-bpe",
+   "p": "lab:assertedIn",
+   "o": "lab:work/gage1994new",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sennrich2016-subword",
+   "p": "lab:supports",
+   "o": "lab:concept/subword",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sennrich2016-subword",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sennrich2016neural",
+   "anchor": "#stage",
+   "confidence": "high"
+  }
+ ]
+}
