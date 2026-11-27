@@ -43,13 +43,15 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 완성 페이지 (한 파일, 약 296 KB) |
-| `images/cover.webp` | 표지·홈 카드 썸네일 (960×540) — 캐릭터 팩 그림과 실험 기록으로 그림 |
+| `images/cover.webp` | 표지·홈 카드 썸네일 (960×540, 제목 얹음) |
+| `images/scene_part5.webp` | 5번 파트 장면 컷 "제가 셀게요" (480×480) — 시아·모아가 돕는 대사 동안 무대 오른쪽 아래에 나옴 |
+| `images/src/` | Genspark 그림 원본 (표지 2048×1152, 장면 1024×1024) |
 | `data/bpe_run.json` | 실험 기록: 합치기 30개, 판마다 토큰 줄, 짝 횟수 상위 6개, 사전·번호, 새 낱말 자르기, 한글 바이트, 3D 벡터 |
 | `data/haru_lines.json` · `data/haru_exp.json` | 대사 [화면용, 읽기용]과 대사별 화자·표정 키 |
 | `data/sprites.json` | 말풍선 얼굴 16장 (하루 8 · 시아 4 · 모아 4, 216px WebP) |
 | `tools/experiment.py` | 실험 재현 (numpy, 무작위 수 없음 — 두 번 돌려도 같은 파일) |
 | `tools/bpe_reel.py` | 페이지 코드 패널과 같은 19줄 (`177 66`, `51 43` 출력) |
-| `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | 대사, 얼굴 그림, 표지 만들기 |
+| `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | 대사, 얼굴 그림, 표지(원본에 제목 얹기·줄이기) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | 페이지 틀과 장면, 빌드 |
 
 다시 만들기 (저장소 맨 위 폴더, 옆에 `../fruitfly-lab-expressions`가 있을 때):
@@ -66,6 +68,7 @@ python3 tools/build_page.py     # index.html
 - 실험 아이디어: “Machine Learning from Scratch, part 52: Tokenization” 릴. 원본 영상·소리·그림은 쓰지 않았고, 같은 방식의 짧은 코드에 하루 연구실 이야기로 새로 쓴 글을 넣어 다시 돌렸습니다.
 - BPE 처음: Philip Gage, “A New Algorithm for Data Compression”, *C Users Journal*, 1994년 2월.
 - 낱말 조각 번역: Rico Sennrich, Barry Haddow, Alexandra Birch, *Neural Machine Translation of Rare Words with Subword Units*, ACL 2016, arXiv:1508.07909.
+- 표지와 5번 파트 장면 컷: Genspark로 생성한 16비트 RPG 픽셀아트 (캐릭터 팩 그림을 참고 그림으로 붙여 생성).
 - 하루·시아·모아 그림: [fruitfly-lab-expressions](https://adminmrobo.github.io/fruitfly-lab-expressions/) 캐릭터 팩. 하루 E07·E01·E08·E04·E09·E12·E10·E20(땀방울, 지친 장면), 시아·모아 E08·E07·E09·E01·E04.
 
 Reon Ahn's Page © 2022 Reon Ahn · CC BY-NC 4.0

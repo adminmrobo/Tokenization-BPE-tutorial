@@ -2,6 +2,7 @@
 const FI=D.text.indexOf("figurines"),SN=D.snaps,LENS=D.lens,MG=D.merges,VOC=D.vocab,NM=MG.length;
 const show=s=>s.replace(/ /g,"·");
 const FACE={};["happy","sia_happy","moa_happy","tired"].forEach(k=>{const im=new Image();im.src=HARU[k];FACE[k]=im});
+const SCN=new Image();SCN.src="images/scene_part5.webp";   // Genspark 장면 컷: 지친 하루를 시아·모아가 돕는다
 const PAL=()=>[C.plain,C.drop,C.sum,C.vio,C.cyan,C.Y];
 const tcol=t=>{const i=VOC.indexOf(t);return i<0?C.off:i<D.chars.length?C.dash:PAL()[(i-D.chars.length)%6]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -88,7 +89,9 @@ const S=[
   badge(`${r}번째: '${show(a)}' + '${show(b)}' → '${show(a+b)}' (${n}번)`,NW?W/2:W*.36,22,{s:NW?11:13,col:C.sum});
   if(!NW)lenChart(W*.68,H*.12,W*.3,H*.5,up);else if(si>=4)lenChart(10,H*.7,W-20,H*.28,up);
   const who=si===1?["tired",C.vio,"하루: 숨차요…"]:si===2||si===3?["sia_happy",C.ink,"시아가 셈"]:si===4?["moa_happy",C.plain,"모아가 곡선"]:null;
-  if(who&&!NW){face(who[0],W*.74,H*.82,54,who[1]);txt(who[2],W*.74+34,H*.82+5,{s:12,w:800,col:who[1]})}},
+  if(!NW&&si>=1&&si<=4&&SCN.complete&&SCN.naturalWidth){const z=Math.min(W*.3,H*.34),x=W*.98-z,y=H*.97-z,al=ease(f*3);c.globalAlpha=al;c.drawImage(SCN,x,y,z,z);c.strokeStyle=C.border;c.lineWidth=2;c.strokeRect(x,y,z,z);c.globalAlpha=1;
+    if(who)txt(who[2],x-8,y+z-6,{a:"right",s:12,w:800,col:who[1],al})}
+  else if(who&&!NW){face(who[0],W*.74,H*.82,54,who[1]);txt(who[2],W*.74+34,H*.82+5,{s:12,w:800,col:who[1]})}},
 // 6 배운 뒤: 새 낱말 자르기
 (si,f,T)=>{const NW=W<560,pad=NW?12:28,w=W-pad*2,rows=[["figurines ","배운 낱말",0],["haru ","배운 이름",1],["morning ","처음 보는 낱말",2],["figurnes ","철자가 틀린 낱말",3]];
   txt("합치기 목록 30개를 같은 순서로 따라 자르기",pad,24,{s:13,w:800,col:C.mute});
