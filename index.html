@@ -128,6 +128,7 @@ code{font:12px ui-monospace,Menlo,monospace}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html">
 </head>
 <body>
@@ -185,7 +186,7 @@ code{font:12px ui-monospace,Menlo,monospace}
 <script type="application/json" id="page-meta">{"title":"하루의 실험실 EP.05 : 글을 조각으로 — 토큰 나누기(BPE)","number":"EP.05","series":"하루의 실험실 (조수 하루의 3차원 실험실)","about":["lab:method/bpe","lab:concept/tokenization","lab:concept/subword","lab:concept/vocabulary"],"basedOn":["gage1994new","sennrich2016neural"],"educationalLevel":"입문","creator":[{"name":"Reon Ahn","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"date":"2026-11-28","version":"1.1","language":["ko"],"license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/Tokenization-BPE-tutorial/","registry":"KG_00_registry 0.3","learningResourceType":"interactive explainer","seeAlso":"https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html","domain":["dl","llm","math"],"suggestedCitation":"Reon Ahn (2026). 하루의 실험실 EP.05 : 글을 조각으로 — 토큰 나누기(BPE). 하루의 실험실 (조수 하루의 3차원 실험실) EP.05, v1.1."}</script>
 <!-- /lab-kg:body -->
 <footer style="border-top:1px solid var(--line);padding:16px max(3vw,16px);font-size:12px;color:var(--mute)">
-  원작 아이디어: “Machine Learning from Scratch, part 52: Tokenization” 릴. 원본 영상·소리·그림은 쓰지 않았고, 같은 방식의 16줄 코드에 하루 연구실 이야기로 새로 쓴 글을 넣어 다시 돌렸습니다.
+  원작 아이디어: “Machine Learning from Scratch, part 52: Tokenization” 릴. 원본 영상·소리·그림은 쓰지 않았고, 같은 방식의 코드(이 페이지 패널 21줄)에 하루 연구실 이야기로 새로 쓴 글을 넣어 다시 돌렸습니다.
   · BPE 처음: Philip Gage, “A New Algorithm for Data Compression”, <i>C Users Journal</i> (1994) · 낱말 조각 번역: Sennrich, Haddow, Birch, “Neural Machine Translation of Rare Words with Subword Units”, ACL 2016, arXiv:1508.07909
   · <a href="https://www.ahnboat.xyz/">AHNBOAT LAB</a> · 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">캐릭터 팩</a>
   · Reon Ahn's Page © 2022 Reon Ahn · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>
@@ -212,7 +213,8 @@ const CODE=[["from collections import Counter",""],
 ["        i += 1",""],
 ["print(len(text), len(tokens))","# 177 66"],
 ["vocab = sorted(set(text)) + [a + b for a, b in merges]","# 51"],
-["ids = [vocab.index(t) for t in tokens]","# haru → 43"]];
+["ids = [vocab.index(t) for t in tokens]","# haru → 43"],
+["print(len(vocab), ids[0])","# 51 43"]];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 $("#code").innerHTML=CODE.map((l,i)=>`<span class="ln" id="L${i+1}"><span class="n">${String(i+1).padStart(2," ")}</span>${esc(l[0])}  <span class="c">${esc(l[1])}</span></span>`).join("");
 const CODE_BY={4:[[8,9,10],[9,10,13,14,15],[9,10],[11,15],[17],[8]],7:[[6],[9,10],[13,14,15],[18,19]]};
