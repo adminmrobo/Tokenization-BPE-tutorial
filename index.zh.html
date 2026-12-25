@@ -129,6 +129,7 @@ code{font:12px ui-monospace,Menlo,monospace}
 
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -360,7 +361,7 @@ const S=[
     txt(`${ps.length}个碎片`,pad+w,y+14,{a:"right",s:12,mono:1,w:800,col:C.mute,al})})},
 // 7 출처와 한글
 (si,f,T)=>{const NW=W<560,pad=NW?12:28,w=W-pad*2;
-  if(si<2){const ev=[["1994","Philip Gage","文件压缩方法 Byte Pair Encoding",C.plain],["2016","Sennrich · Haddow · Birch","把翻译模型中的稀有单词切成碎片",C.drop]];const y0=H*.45;
+  if(si<2){const ev=[["1994","Philip Gage","文件压缩方法 Byte Pair Encoding",C.plain],["2016","森里希 · 海多 · 伯奇","把翻译模型中的稀有单词切成碎片",C.drop]];const y0=H*.45;
     c.strokeStyle=C.border;c.lineWidth=2;c.beginPath();c.moveTo(pad,y0);c.lineTo(pad+w,y0);c.stroke();
     ev.forEach(([yr,who,what,col],k)=>{const x=pad+w*(.22+k*.5),al=k<=si?1:.2;c.globalAlpha=al;c.fillStyle=col;c.beginPath();c.arc(x,y0,8,0,7);c.fill();c.globalAlpha=1;
       txt(yr,x,y0-28,{a:"center",s:NW?20:28,mono:1,w:800,col,al});txt(who,x,y0+32,{a:"center",s:NW?12:14,w:800,al});txt(what,x,y0+52,{a:"center",s:NW?10:12,w:600,col:C.mute,al})});return}
