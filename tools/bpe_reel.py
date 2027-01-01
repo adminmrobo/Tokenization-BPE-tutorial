@@ -1,4 +1,4 @@
-# 페이지 오른쪽 코드 패널과 같은 19줄. python3 tools/bpe_reel.py → 177 66
+# 페이지 오른쪽 코드 패널과 같은 20줄 (글 text만 보기 좋게 네 줄로 나눔). python3 tools/bpe_reel.py → 177 66
 from collections import Counter
 text = ("haru is sorting the figurines in the lab. "
         "the figurines are tinier than the robots on the shelf. "

@@ -77,7 +77,7 @@
 | `data/haru_lines.json` · `data/haru_exp.json` | 대사 [화면용, 읽기용]과 대사별 화자·표정 키 |
 | `data/sprites.json` | 말풍선 얼굴 16장 (하루 8 · 시아 4 · 모아 4, 216px WebP) |
 | `tools/experiment.py` | 실험 재현 (numpy, 무작위 수 없음 — 두 번 돌려도 같은 파일) |
-| `tools/bpe_reel.py` | 페이지 코드 패널과 같은 19줄 (`177 66`, `51 43` 출력) |
+| `tools/bpe_reel.py` | 페이지 코드 패널과 같은 20줄 (`177 66`, `51 43` 출력) |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | 대사, 얼굴 그림, 표지(원본에 제목 얹기·줄이기) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | 페이지 틀과 장면, 빌드 |
 
@@ -177,7 +177,7 @@ Merge order (first ten): i+n (9) · s+space (8) · space+t (8) · h+e (8) · ␣
 | `data/haru_lines.json` · `data/haru_exp.json` | Lines [screen and reading] and speaker/expression key for each line |
 | `data/sprites.json` | Speech-bubble faces, 16 images (Haru 8 · Sia 4 · Moa 4, 216px WebP) |
 | `tools/experiment.py` | Experiment reproduction (numpy, no randomness — running twice gives the same file) |
-| `tools/bpe_reel.py` | The same 19 lines as the code panel on the page (`177 66`, `51 43` output) |
+| `tools/bpe_reel.py` | The same 20 lines as the code panel on the page (`177 66`, `51 43` output) |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | Lines, face art, cover (original with title overlay and resize) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | Page shell, scenes, build |
 
@@ -277,7 +277,7 @@ Reon Ahn's Page © 2022 Reon Ahn · CC BY-NC 4.0
 | `data/haru_lines.json` · `data/haru_exp.json` | 台词［屏幕用、朗读用］以及每句台词的说话人和表情键 |
 | `data/sprites.json` | 气泡头像16张（下雨8 · 西娅4 · 茉雅4，216px WebP） |
 | `tools/experiment.py` | 实验复现（numpy，无随机数——两次运行得到相同文件） |
-| `tools/bpe_reel.py` | 与页面代码面板相同的19行（输出`177 66`、`51 43`） |
+| `tools/bpe_reel.py` | 与页面代码面板相同的20行（输出`177 66`、`51 43`） |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | 台词、头像图、封面（在原图上加标题与缩小） |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | 页面框架、场景与构建 |
 
@@ -377,7 +377,7 @@ Reon Ahn's Page © 2022 Reon Ahn · CC BY-NC 4.0
 | `data/haru_lines.json` · `data/haru_exp.json` | セリフ［画面用、読み上げ用］とセリフごとの話し手・表情のキー |
 | `data/sprites.json` | 吹き出しの顔16枚（ハル8・シア4・モア4、216px WebP） |
 | `tools/experiment.py` | 実験の再現（numpy、乱数なし — 2回回しても同じファイル） |
-| `tools/bpe_reel.py` | ページのコードパネルと同じ19行（`177 66`、`51 43`を出力） |
+| `tools/bpe_reel.py` | ページのコードパネルと同じ20行（`177 66`、`51 43`を出力） |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | ページの枠と場面、ビルド |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | ページの枠と場面、ビルド |
 
@@ -477,7 +477,7 @@ Birlashtirish tartibi (dastlabki oʻnta): i+n (9) · s+boʻsh joy (8) · boʻsh 
 | `data/haru_lines.json` · `data/haru_exp.json` | Replikalar [ekran uchun va oʻqish uchun] va har bir replika uchun gapiruvchi hamda ifoda kaliti |
 | `data/sprites.json` | Nutq pufagi yuzlari 16 ta (Haru 8 · Sia 4 · Moa 4, 216px WebP) |
 | `tools/experiment.py` | Tajribani takrorlash (numpy, tasodifiy sonlar yoʻq — ikki marta ishlatsangiz ham bir xil fayl) |
-| `tools/bpe_reel.py` | Sahifadagi kod panelidagi bilan bir xil 19 qator (`177 66`, `51 43` chiqishi) |
+| `tools/bpe_reel.py` | Sahifadagi kod panelidagi bilan bir xil 20 qator (`177 66`, `51 43` chiqishi) |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | Replikalar, yuz rasmlari, muqova (asl rasmga sarlavha qoʻyish va kichraytirish) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | Sahifa tuzilmasi, sahnalar, yigʻish |
 
@@ -577,7 +577,7 @@ Reon Ahn's Page © 2022 Reon Ahn · CC BY-NC 4.0
 | `data/haru_lines.json` · `data/haru_exp.json` | Реплики [для экрана, для чтения] и ключи говорящего и выражения для каждой реплики |
 | `data/sprites.json` | 16 лиц для облачек (Хару 8 · Сия 4 · Моа 4, WebP 216 px) |
 | `tools/experiment.py` | Воспроизведение опыта (numpy, без случайных чисел: два запуска дают одинаковые файлы) |
-| `tools/bpe_reel.py` | Те же 19 строк, что на панели кода страницы (`177 66`, `51 43`) |
+| `tools/bpe_reel.py` | Те же 20 строк, что на панели кода страницы (`177 66`, `51 43`) |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | Реплики, рисунки лиц, обложка (наложение названия и уменьшение исходника) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | Каркас страницы, сцены, сборка |
 
@@ -677,7 +677,7 @@ Thứ tự gộp (mười lượt đầu): i+n (9 lần) · s+dấu cách (8) ·
 | `data/haru_lines.json` · `data/haru_exp.json` | Lời thoại [bản hiển thị, bản đọc] và khóa người nói, biểu cảm theo từng câu |
 | `data/sprites.json` | 16 ảnh khuôn mặt bong bóng thoại (Haru 8 · Sia 4 · Moa 4, WebP 216px) |
 | `tools/experiment.py` | Tái tạo thí nghiệm (numpy, không có số ngẫu nhiên — chạy hai lần cho cùng tệp) |
-| `tools/bpe_reel.py` | Đúng 19 dòng trong bảng code của trang (`177 66`, `51 43` khi in ra) |
+| `tools/bpe_reel.py` | Đúng 20 dòng trong bảng code của trang (`177 66`, `51 43` khi in ra) |
 | `tools/write_lines.py` · `tools/sprites.py` · `tools/cover.py` | Lời thoại, ảnh khuôn mặt, bìa (chỉnh sửa và thu nhỏ từ ảnh gốc) |
 | `tools/page_template.html` · `tools/scenes.js` · `tools/build_page.py` | Khung trang, cảnh và build |
 
